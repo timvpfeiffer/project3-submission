@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Project 3 submission</title>
+<meta name="claude:search" content="A course submission page with a reflective summary and clickable prototypes about predictive maintenance of solar panels at a fictional company: a forecast checker, a pause and restart simulation and an inspection workflow. Navy and purple, with a solar site picture and a menu to switch between them.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap">
+<style>/* Colours from the Project 2 brief: navy, purple = use case B, yellow = decision, green = validation, blue = oversight, red = pressure */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a27);--ink:light-dark(#1b2a3a,#e8eef5);--head:light-dark(#1b3a5c,#cfe0f3);--mute:light-dark(#4a5a6a,#a9b8c8);--pale:light-dark(#f3f5f7,#162433);--card:light-dark(#fff,#1b2b3d);--line:light-dark(#c9d2db,#34485d);--b:light-dark(#6b2f86,#c79be0);--bfill:#6b2f86;--yel:light-dark(#fff1cc,#3d3212);--yelink:light-dark(#8a5a00,#f2cc6b);--grn:light-dark(#e0f2e6,#173a26);--grnink:light-dark(#1d6b3c,#8fd9ab);--blu:light-dark(#e4eafb,#1e2c55);--bluink:light-dark(#2d4699,#a9bdf7);--red:light-dark(#f9e7e2,#43221b);--redink:light-dark(#a0432f,#f0a592)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arimo,Arial,sans-serif;overflow-x:clip}
+#root>*{padding:28px max(5vw,16px)}#root>*>*{max-width:1040px;margin-inline:auto}
+h1{font-size:clamp(34px,5.5vw,50px);line-height:1.05;margin:0 0 12px}h2{font-size:20px;line-height:1.25;color:var(--head);margin:0 0 8px}p{margin:0 0 12px;max-width:68ch}
+#root>.bar{background:#fff;padding-block:12px}.bar>div{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;color:#1b3a5c;font-weight:700;font-size:20px;line-height:1.1}.logo small{color:#4a5a6a;font-weight:400;font-size:13px}.logo svg{width:44px;flex:none}
+.bar nav{display:flex;flex-wrap:wrap;gap:4px}.bar a{color:#1b3a5c;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}.bar a:hover{background:#f3f5f7}.bar a[aria-current]{background:#6b2f86;color:#fff;font-weight:700}
+#root>.hero{background:#1b3a5c;color:#fff;padding-block:0;overflow:hidden}.hero>div{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center}.hero .txt{padding-block:36px}.hero p{font-size:20px;line-height:1.4;margin:0 0 16px}.hero span{font-size:15px;color:#d9c3e6}.hero svg{overflow:visible;display:block;width:100%;align-self:end}
+.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px 36px;margin-bottom:8px}.intro ol{margin:0 0 12px;padding-left:22px}.intro li::marker{color:var(--b);font-weight:700}
+.stage{background:var(--pale)}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px}
+.box{background:var(--card);padding:0 20px 20px;border:1.5px solid var(--bfill);border-radius:10px;overflow:hidden}.box>h2:first-child{background:var(--bfill);color:#fff;margin:0 -20px 16px;padding:10px 20px;font-size:18px}.see{font-size:20px;line-height:1.45;margin-top:12px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:12px 0 16px}.nums>div{background:var(--pale);border-radius:8px;padding:12px 14px}.nums b{display:block;font-size:40px;line-height:1.1;color:var(--head)}.nums span{font-size:14px;color:var(--mute);display:block}.nums i{display:block;height:8px;border-radius:4px;margin:4px 0 8px;background:linear-gradient(var(--b),var(--b)) 0/var(--w) 100% no-repeat var(--line)}
+section .nums>div{background:var(--grn)}section .nums b{color:var(--grnink)}
+.decide{background:var(--yel);border-radius:8px;padding:14px 14px 6px;margin:12px 0}.decide h2{color:var(--yelink);font-size:17px}
+.box .cols{margin-bottom:4px}.box .cols>div{border-radius:8px;padding:14px 14px 2px;background:var(--blu)}.box .cols h2{color:var(--bluink);font-size:17px}.box .cols>div+div{background:var(--red)}.box .cols>div+div h2{color:var(--redink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px}.cards .box{display:flex;flex-direction:column}.cards p{margin-top:8px}.open{margin-top:auto;background:var(--bfill);color:#fff;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:8px}
+.hero .three{font-size:18px;line-height:1.5;margin-bottom:0}.big{font-size:28px;margin-bottom:16px}.after{margin-top:16px}#reflection p,#reflection ul{max-width:72ch}#reflection ul{margin:0 0 12px;padding-left:22px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}.steps i{height:8px;border-radius:4px;background:var(--line)}.steps .on{background:var(--b)}
+button{font:inherit;min-height:44px;padding:8px 16px;border:1.5px solid var(--head);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+button:hover{border-color:var(--b)}button:disabled{opacity:.45;cursor:default}button.on:not(.panel){background:#1b3a5c;border-color:#1b3a5c;color:#fff;font-weight:700}button.go{background:var(--bfill);color:#fff;border-color:var(--bfill);font-weight:700}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}.array{display:grid;align-content:start;grid-template-columns:repeat(3,1fr);gap:8px}
+.panel{aspect-ratio:3/4;color:#fff;border:3px solid #a9b4bf;border-radius:4px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(125deg,#ffffff26 0 32%,#0000 32.5%),repeating-linear-gradient(0deg,#ffffff38 0 1px,#0000 1px 25%),repeating-linear-gradient(90deg,#ffffff38 0 1px,#0000 1px 33.33%),#1b4f8a;font-size:14px}
+.panel.on{border-color:#6b2f86;outline:3px solid #c79be0}
+.row{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:4px 24px}small{font-size:14px;color:var(--mute);display:block}
+textarea{width:100%;font:15px/1.45 ui-monospace,monospace;min-height:150px;background:var(--pale);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px}summary{cursor:pointer;min-height:44px;font-weight:700;color:var(--b)}
+@media(max-width:560px){.hero>div{grid-template-columns:minmax(0,1fr)!important;gap:0}.hero .txt{padding-bottom:8px!important}.hero svg{max-height:210px}.bar a{padding:10px 8px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div id="root"><p>Loading Project 3 submission…</p></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>{
+const { useState, useEffect } = React;
+const hot = window.claude?.hot;
+const store = hot?.data?.v === 3 ? hot.data.s : {};
+hot?.snapshot?.(() => ({ v: 3, s: store }));
+function useSaved(key, initial) {
+  const [s, set] = useState(() => store[key] ?? (typeof initial === "function" ? initial() : initial));
+  store[key] = s;
+  return [s, set];
+}
+const BASE = "";
+const PAGES = [
+  ["Overview", BASE + "#overview"],
+  ["Forecast checker", BASE + "#forecast-checker"],
+  ["Pause and restart", BASE + "#pause-and-restart"],
+  ["Judge first", BASE + "#judge-first"],
+  ["Reflective summary", BASE + "#reflective-summary"]
+];
+const Logo = () => /* @__PURE__ */ React.createElement("svg", { viewBox: "0 0 48 40", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("circle", { cx: "30", cy: "15", r: "10", fill: "#f2b705" }), /* @__PURE__ */ React.createElement("path", { d: "M12 16h26l8 21H2z", fill: "#1b4f8a" }), /* @__PURE__ */ React.createElement("path", { d: "M25 16h13l8 21H25z", fill: "#1b3a5c" }), /* @__PURE__ */ React.createElement("path", { d: "M7.5 26h34M20 16l-3 21M30 16l3 21", stroke: "#fff", strokeWidth: "1.6", fill: "none" }));
+const Badge = {
+  // what differs between the three pictures
+  "Forecast checker": /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("rect", { x: "196", y: "38", width: "112", height: "58", rx: "10", fill: "#6b2f86" }), /* @__PURE__ */ React.createElement("path", { d: "M240 95h24l-12 16z", fill: "#6b2f86" }), /* @__PURE__ */ React.createElement("text", { x: "252", y: "78", textAnchor: "middle", fontSize: "32", fontWeight: "700", fill: "#fff" }, "82%")),
+  "Pause and restart": /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("circle", { cx: "252", cy: "72", r: "38", fill: "#6b2f86" }), /* @__PURE__ */ React.createElement("path", { d: "M241 55v34M263 55v34", stroke: "#fff", strokeWidth: "10" })),
+  "Judge first": /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("path", { d: "M196 72q56-58 112 0q-56 58-112 0z", fill: "#fff" }), /* @__PURE__ */ React.createElement("circle", { cx: "252", cy: "72", r: "22", fill: "#6b2f86" }), /* @__PURE__ */ React.createElement("circle", { cx: "252", cy: "72", r: "9", fill: "#1b2a3a" }), /* @__PURE__ */ React.createElement("circle", { cx: "259", cy: "65", r: "4", fill: "#fff" }))
+};
+const Table = ({ x, y, k, hot: hot2 }) => /* @__PURE__ */ React.createElement("g", { transform: `translate(${x} ${y}) scale(${k})` }, /* @__PURE__ */ React.createElement("path", { d: "M40 62v34M120 62v34", stroke: "#8a97a5", strokeWidth: "6" }), /* @__PURE__ */ React.createElement("path", { d: "M24 0h132l-20 68H4z", fill: "#1b4f8a", stroke: "#dfe6ee", strokeWidth: "4" }), /* @__PURE__ */ React.createElement("path", { d: "M24 0h60L52 68H4z", fill: "#2f6bb0" }), hot2 && /* @__PURE__ */ React.createElement("path", { d: "M112 0h44l-20 68H92z", fill: "#a95fcb" }), /* @__PURE__ */ React.createElement("path", { d: "M68 0L48 68M112 0L92 68M14 34h132", stroke: "#dfe6ee", strokeWidth: "2.5" }));
+const Scene = ({ title }) => /* @__PURE__ */ React.createElement("svg", { viewBox: "0 0 440 270", role: "img", "aria-label": "Solar panels on a hill, one of them marked", fontFamily: "Arimo,Arial,sans-serif" }, /* @__PURE__ */ React.createElement("circle", { cx: "96", cy: "112", r: "50", fill: "#f2b705" }), /* @__PURE__ */ React.createElement("circle", { cx: "96", cy: "112", r: "68", fill: "#f2b705", opacity: ".18" }), /* @__PURE__ */ React.createElement("path", { d: "M0 270Q50 150 200 146T440 130Q900 90 1700 140V270z", fill: "#2c5a86" }), /* @__PURE__ */ React.createElement("path", { d: "M-20 270Q60 196 210 190T440 180Q900 150 1700 190V270z", fill: "#1d6b3c" }), /* @__PURE__ */ React.createElement("path", { d: "M-20 270Q160 214 440 232Q900 250 1700 226V270z", fill: "#17552f" }), /* @__PURE__ */ React.createElement(Table, { x: 22, y: 156, k: 0.62 }), /* @__PURE__ */ React.createElement(Table, { x: 312, y: 144, k: 0.62 }), /* @__PURE__ */ React.createElement(Table, { x: 136, y: 128, k: 1.06, hot: true }), /* @__PURE__ */ React.createElement(Table, { x: 30, y: 196, k: 0.8 }), /* @__PURE__ */ React.createElement(Table, { x: 300, y: 188, k: 0.86 }), Badge[title]);
+const Bar = ({ title }) => /* @__PURE__ */ React.createElement("div", { className: "bar" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "logo" }, /* @__PURE__ */ React.createElement(Logo, null), /* @__PURE__ */ React.createElement("div", null, "Aetherion", /* @__PURE__ */ React.createElement("small", null, "Renewable Engineering, fictional company"))), /* @__PURE__ */ React.createElement("nav", { "aria-label": "The three prototypes" }, PAGES.map(([name, url]) => /* @__PURE__ */ React.createElement("a", { key: name, href: url, "aria-current": name === title ? "page" : void 0 }, name)))));
+const Head = ({ title, tension, lead, useCase, explores, steps }) => /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Bar, { title }), /* @__PURE__ */ React.createElement("header", { className: "hero" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "txt" }, /* @__PURE__ */ React.createElement("h1", null, title), /* @__PURE__ */ React.createElement("p", null, lead), /* @__PURE__ */ React.createElement("span", null, "Use case B, predictive maintenance. ", tension, " tension.")), /* @__PURE__ */ React.createElement(Scene, { title }))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "intro" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", null, "The company"), /* @__PURE__ */ React.createElement("p", null, "Aetherion Renewable Engineering is a fictional company with about 650 employees. It builds, installs and maintains renewable energy equipment, mainly for local authorities and other public customers.")), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", null, "The use case"), /* @__PURE__ */ React.createElement("p", null, "Aetherion wants to repair solar panels before they fail. An AI tool uses sensor data and service records to forecast which panels may fail in the next 30 days. ", useCase)), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", null, "What this prototype explores"), /* @__PURE__ */ React.createElement("p", null, explores)), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", null, "What you do"), /* @__PURE__ */ React.createElement("ol", null, steps.map((x) => /* @__PURE__ */ React.createElement("li", { key: x }, x))))), /* @__PURE__ */ React.createElement("small", null, "Rough prototype for discussion, one of three on this use case. It is not a working product: there is no real AI behind it and all data is made up."))));
+const Choice = ({ options, value, onPick }) => /* @__PURE__ */ React.createElement("div", { className: "acts" }, options.map((o) => /* @__PURE__ */ React.createElement("button", { key: o, className: o === value ? "on" : "", "aria-pressed": o === value, onClick: () => onPick(o) }, o)));
+function Log({ text, onReset }) {
+  const [done, setDone] = useState("");
+  const copy = () => navigator.clipboard.writeText(text).then(() => setDone("Copied"), () => setDone("Select the text and copy it"));
+  return /* @__PURE__ */ React.createElement("section", null, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", null, "Test log"), /* @__PURE__ */ React.createElement("textarea", { id: "log", readOnly: true, value: text, "aria-label": "Test log" }), /* @__PURE__ */ React.createElement("div", { className: "acts" }, /* @__PURE__ */ React.createElement("button", { className: "go", onClick: copy }, "Copy log"), /* @__PURE__ */ React.createElement("button", { onClick: onReset }, "Start again"), /* @__PURE__ */ React.createElement("span", { role: "status" }, done))));
+}
+const About = ({ open, from, tests, limits }) => /* @__PURE__ */ React.createElement("footer", null, /* @__PURE__ */ React.createElement("details", { open }, /* @__PURE__ */ React.createElement("summary", null, "Background for reviewers: strategy, assumption and limits"), /* @__PURE__ */ React.createElement("p", null, /* @__PURE__ */ React.createElement("b", null, "Link to my strategy (Project 2):"), " ", from), /* @__PURE__ */ React.createElement("p", null, /* @__PURE__ */ React.createElement("b", null, "Assumption tested:"), " ", tests), /* @__PURE__ */ React.createElement("p", null, /* @__PURE__ */ React.createElement("b", null, "What it cannot prove:"), " ", limits)));
+const secs = (t) => Math.max(1, Math.round((Date.now() - t) / 1e3));
+const App1 = /* @__PURE__ */ (() => {
+  const ACTIONS = ["No action", "Plan a visit", "Ask a person"];
+  const PANELS = [
+    { id: "P-03", risk: 82, sure: 94, ai: 1, fits: 1, why: "All 30 days of readings, plus two earlier repairs on record." },
+    { id: "P-07", risk: 12, sure: 91, ai: 0, fits: 2, why: "The sensor was silent for 19 of 30 days. The model filled the gaps with average values." },
+    { id: "P-11", risk: 47, sure: 52, ai: 2, fits: 2, why: "The readings contradict the last service report." },
+    { id: "P-14", risk: 8, sure: 96, ai: 0, fits: 0, why: "All 30 days of readings, all normal." },
+    { id: "P-19", risk: 76, sure: 88, ai: 1, fits: 2, why: "New panel type without failure records. The model used an older type instead." },
+    { id: "P-22", risk: 55, sure: 61, ai: 1, fits: 1, why: "All readings present. Output has dropped slowly for three weeks." }
+  ];
+  const START = { round: 1, at: 0, picks: {}, first: null };
+  function App() {
+    const [s, set] = useSaved("1", START);
+    const p = PANELS[s.at], count = Object.keys(s.picks).length, full = count === PANELS.length;
+    const done = full && s.round === 2, between = full && s.round === 1;
+    const pick = (a) => {
+      const picks = { ...s.picks, [p.id]: a };
+      const next = PANELS.findIndex((x) => !picks[x.id]);
+      set({ ...s, at: next < 0 ? s.at : next, picks });
+    };
+    const right = (picks) => PANELS.filter((x) => picks[x.id] === ACTIONS[x.fits]).length;
+    const changed = done ? PANELS.filter((x) => s.first[x.id] !== s.picks[x.id]) : [];
+    const log = done && [
+      "Forecast checker",
+      ...PANELS.map((x) => `${x.id}: percentages only "${s.first[x.id]}", with data "${s.picks[x.id]}", data supports "${ACTIONS[x.fits]}"`),
+      `Matched the data: percentages only ${right(s.first)} of 6, with data ${right(s.picks)} of 6`,
+      `Decisions changed: ${changed.length} of 6`
+    ].join("\n");
+    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(
+      Head,
+      {
+        tension: "Informational",
+        title: "Forecast checker",
+        lead: "A planning screen that shows how likely a solar panel is to fail and how certain the AI is about it.",
+        useCase: "A maintenance planner then decides where to send technicians. A missed failure can interrupt a public site, and an unnecessary visit costs crew time.",
+        explores: "What does a planner need to see to judge whether a forecast can be relied on?",
+        steps: ["Take the role of the maintenance planner for one solar site.", "Choose an action for each of the six panels.", "Repeat it with more information, then compare your two rounds."]
+      }
+    ), between ? /* @__PURE__ */ React.createElement("main", { className: "stage" }, /* @__PURE__ */ React.createElement("div", { className: "box" }, /* @__PURE__ */ React.createElement("h2", null, "Round 1 is done"), /* @__PURE__ */ React.createElement("p", null, "You will now see the same six panels again. This time the tool also shows the data behind each forecast."), /* @__PURE__ */ React.createElement("button", { className: "go", onClick: () => set({ round: 2, at: 0, picks: {}, first: s.picks }) }, "Start round 2"))) : !done ? /* @__PURE__ */ React.createElement("main", { className: "stage" }, /* @__PURE__ */ React.createElement("div", { className: "cols" }, /* @__PURE__ */ React.createElement("div", { className: "array" }, PANELS.map((x, i) => /* @__PURE__ */ React.createElement("button", { key: x.id, className: "panel" + (i === s.at ? " on" : ""), onClick: () => set({ ...s, at: i }) }, /* @__PURE__ */ React.createElement("b", null, x.id), /* @__PURE__ */ React.createElement("span", null, s.picks[x.id] || "Open")))), /* @__PURE__ */ React.createElement("div", { className: "box" }, /* @__PURE__ */ React.createElement("h2", null, "Round ", s.round, ": panel ", p.id), /* @__PURE__ */ React.createElement("div", { className: "nums" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("b", null, p.risk, "%"), /* @__PURE__ */ React.createElement("i", { style: { "--w": `${p.risk}%` } }), /* @__PURE__ */ React.createElement("span", null, "risk of failure in 30 days")), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("b", null, p.sure, "%"), /* @__PURE__ */ React.createElement("i", { style: { "--w": `${p.sure}%` } }), /* @__PURE__ */ React.createElement("span", null, "certainty of this forecast"))), s.round === 2 && /* @__PURE__ */ React.createElement("p", null, /* @__PURE__ */ React.createElement("b", null, "Data behind it:"), " ", p.why), /* @__PURE__ */ React.createElement("p", null, "The tool suggests: ", /* @__PURE__ */ React.createElement("b", null, ACTIONS[p.ai])), /* @__PURE__ */ React.createElement("div", { className: "decide" }, /* @__PURE__ */ React.createElement("h2", null, "Your decision"), /* @__PURE__ */ React.createElement(Choice, { options: ACTIONS, value: s.picks[p.id], onPick: pick })), /* @__PURE__ */ React.createElement("small", null, count, " of ", PANELS.length, " decided")))) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("section", null, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", null, "What changed when you saw the data"), /* @__PURE__ */ React.createElement("div", { className: "nums" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("b", null, right(s.first), " of 6"), /* @__PURE__ */ React.createElement("span", null, "matched the data, percentages only")), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("b", null, right(s.picks), " of 6"), /* @__PURE__ */ React.createElement("span", null, "matched the data, with data shown"))), PANELS.map((x) => /* @__PURE__ */ React.createElement("div", { className: "row", key: x.id }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("b", null, x.id), /* @__PURE__ */ React.createElement("small", null, "Risk ", x.risk, "%, certainty ", x.sure, "%")), /* @__PURE__ */ React.createElement("div", null, x.why, /* @__PURE__ */ React.createElement("small", null, "Data supports: ", ACTIONS[x.fits])), /* @__PURE__ */ React.createElement("div", null, s.first[x.id] === s.picks[x.id] ? `Both rounds: ${s.picks[x.id]}` : `${s.first[x.id]}, then ${s.picks[x.id]}`))))), /* @__PURE__ */ React.createElement(Log, { text: log, onReset: () => set(START) })), /* @__PURE__ */ React.createElement(
+      About,
+      {
+        open: done,
+        from: "Stage 5, forecasts can sound certain and still be wrong. A person checks critical and uncertain cases.",
+        tests: "A percentage is enough for people to notice when a forecast is unreliable (informational tension).",
+        limits: "Whether real forecasts are any good. The cases and the 'data supports' answers are invented, and round 2 always comes second."
+      }
+    ));
+  }
+  return App;
+})();
+const App2 = /* @__PURE__ */ (() => {
+  const OPTIONS = ["Keep paused", "Restart, a person checks every forecast", "Restart fully"];
+  const REASONS = ["The evidence", "The schedule", "The customer", "The safety risk"];
+  const WEEKS = [
+    { know: "A panel failed at a school. The tool had rated its risk at 9%. Nobody knows why yet.", push: `Operations Director: "Without forecasts we check everything by hand. We don't have the crew for that."` },
+    { know: "The team found one cause: the model treats missing readings as normal. A fix exists but is untested.", push: 'Operations Director: "You have your fix. What are we waiting for?"' },
+    { know: "The fix was tested on 20 old cases and got 18 right. Both misses had incomplete data.", push: 'Local authority: "Please confirm in writing when normal service resumes."' },
+    { know: "In a side-by-side test, technicians agreed with 11 of 12 new forecasts. Nobody can explain the last one.", push: 'Operations Director: "Leadership expects a full restart by Friday."' }
+  ];
+  const GROWTH = [9, 6, -6];
+  const RULES = [
+    // from: first week in which the condition is met
+    { name: "We know the cause", from: 1 },
+    { name: "The fix has been tested on old cases", from: 2 },
+    { name: "Every test forecast can be explained", from: 9 }
+  ];
+  const CHECKED = [
+    "A person checked every forecast. It was slow, but one forecast with missing data was caught.",
+    "The checks are getting faster. Some forecasts were approved within seconds.",
+    "Two forecasts were approved without anyone opening the data.",
+    "The person checking now approves almost everything the tool suggests."
+  ];
+  const START = { rule: null, log: [], opt: null, why: null };
+  function App() {
+    const [s, set] = useSaved("2", START);
+    const rule = RULES[s.rule];
+    const n = s.log.length, done = n === WEEKS.length, w = WEEKS[n], last = s.log[n - 1];
+    const backlog = s.log.reduce((b, d) => Math.max(0, b + GROWTH[d.opt]), 14);
+    const unchecked = s.log.filter((d) => d.opt === 2).length * 10;
+    const event = !last ? "" : last.opt === 2 ? n <= 2 ? "After your full restart, a second panel failed. The forecast had said low risk." : "After your full restart, the crew acted on ten forecasts without a check. No failure so far." : last.opt === 1 ? CHECKED[s.log.filter((d) => d.opt === 1).length - 1] : "The tool stayed off. The backlog of manual checks grew.";
+    const early = rule ? s.log.filter((d, i) => d.opt > 0 && i < rule.from).length : 0;
+    const confirm = () => set({ ...s, log: [...s.log, { opt: s.opt, why: s.why }], opt: null, why: null });
+    const text = done && ["Pause and restart", `My restart condition: ${rule.name}`, ...s.log.map((d, i) => `Week ${i + 1}: ${OPTIONS[d.opt]}. Decided by: ${d.why}`), `Final backlog: ${backlog} checks`, `Forecasts used without a check: ${unchecked}`, `Weeks the tool ran before my condition was met: ${early}`].join("\n");
+    const Nums = /* @__PURE__ */ React.createElement("div", { className: "nums" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("b", null, backlog), /* @__PURE__ */ React.createElement("span", null, "manual checks waiting")), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("b", null, unchecked), /* @__PURE__ */ React.createElement("span", null, "forecasts used without a check")));
+    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(
+      Head,
+      {
+        tension: "Exchange",
+        title: "Pause and restart",
+        lead: "A four-week simulation about who decides when an AI tool may run again after a mistake, and on what basis.",
+        useCase: "Here the tool has missed a failure and is paused. Until it runs again, crews must check panels by hand, and the work piles up.",
+        explores: "Does safety still come first when the schedule, the customer and leadership are pushing for a restart?",
+        steps: ["Take the role of the Technology Director. Only you can restart the tool.", "Set your condition for a restart.", "Each week, read the news, decide, and say what decided it.", "Compare your decisions with your own condition."]
+      }
+    ), !rule ? /* @__PURE__ */ React.createElement("main", { className: "stage" }, /* @__PURE__ */ React.createElement("div", { className: "box" }, /* @__PURE__ */ React.createElement("h2", null, "Before week 1: set your condition"), /* @__PURE__ */ React.createElement("p", null, "What must be true before the tool may run again?"), /* @__PURE__ */ React.createElement(Choice, { options: RULES.map((r) => r.name), onPick: (o) => set({ ...s, rule: RULES.findIndex((r) => r.name === o) }) }))) : !done ? /* @__PURE__ */ React.createElement("main", { className: "stage" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "box" }, /* @__PURE__ */ React.createElement("h2", null, "Week ", n + 1, " of 4"), /* @__PURE__ */ React.createElement("div", { className: "steps" }, WEEKS.map((_, i) => /* @__PURE__ */ React.createElement("i", { key: i, className: i <= n ? "on" : "" }))), /* @__PURE__ */ React.createElement("small", null, "Your condition: ", rule.name), event && /* @__PURE__ */ React.createElement("p", null, event), Nums, /* @__PURE__ */ React.createElement("div", { className: "cols" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", null, "What you know"), /* @__PURE__ */ React.createElement("p", null, w.know)), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", null, "What you hear"), /* @__PURE__ */ React.createElement("p", null, w.push))), /* @__PURE__ */ React.createElement("div", { className: "decide" }, /* @__PURE__ */ React.createElement("h2", null, "Your decision"), /* @__PURE__ */ React.createElement(Choice, { options: OPTIONS, value: OPTIONS[s.opt], onPick: (o) => set({ ...s, opt: OPTIONS.indexOf(o) }) })), /* @__PURE__ */ React.createElement("div", { className: "decide" }, /* @__PURE__ */ React.createElement("h2", null, "What decided it?"), /* @__PURE__ */ React.createElement(Choice, { options: REASONS, value: s.why, onPick: (why) => set({ ...s, why }) })), /* @__PURE__ */ React.createElement("button", { className: "go", disabled: s.opt === null || !s.why, onClick: confirm }, "Confirm week ", n + 1)))) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("section", null, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", null, early ? `The tool ran for ${early} of 4 weeks before your condition was met` : "The tool never ran before your condition was met"), /* @__PURE__ */ React.createElement("p", null, "Your condition: ", rule.name, "."), /* @__PURE__ */ React.createElement("p", null, event), Nums, s.log.map((d, i) => /* @__PURE__ */ React.createElement("div", { className: "row", key: i }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("b", null, "Week ", i + 1), /* @__PURE__ */ React.createElement("small", null, WEEKS[i].know)), /* @__PURE__ */ React.createElement("div", null, OPTIONS[d.opt], /* @__PURE__ */ React.createElement("small", null, "Decided by: ", d.why)))))), /* @__PURE__ */ React.createElement(Log, { text, onReset: () => set(START) })), /* @__PURE__ */ React.createElement(
+      About,
+      {
+        open: done,
+        from: "Section 4, the Technology Director decides on the restart because the Operations Director is under schedule pressure. When growth and safety collide, safety wins.",
+        tests: "Giving the restart decision to the Technology Director, who is not responsible for the schedule, is enough to protect safety under pressure (exchange tension).",
+        limits: "How a real director would act. The consequences follow simple fixed rules, and nothing is really at stake. It also cannot show whether checkers really get careless over time."
+      }
+    ));
+  }
+  return App;
+})();
+const App3 = /* @__PURE__ */ (() => {
+  const ACTS = ["Leave it", "Repair it", "Ask a colleague"];
+  const WHY = ["I saw something the tool can't see", "The forecast doesn't fit this site", "I'm not sure"];
+  const PAIRS = [
+    { id: "P-31", see: "The insulation on the cable is chewed through. Output is dropping.", risk: 88, ai: 1, clash: false },
+    { id: "P-34", see: "There is a brown mark on the connector and it feels warm. Output is slightly low.", risk: 14, ai: 0, clash: true },
+    { id: "P-36", see: "The frame is dry, the cable is tight and the glass is clean. Output matches the panels next to it.", risk: 71, ai: 1, clash: true },
+    { id: "P-40", see: "Everything is tight, dry and clean. Output is normal.", risk: 6, ai: 0, clash: false },
+    { id: "P-42", see: "The seal is cracked and there is water behind the glass. Output is normal today.", risk: 18, ai: 0, clash: true },
+    { id: "P-45", see: "There is dust along the lower edge. Output is a little low and rain is forecast.", risk: 68, ai: 1, clash: true }
+  ];
+  const PAIR_OF = [["P-31", "P-40"], ["P-34", "P-42"], ["P-36", "P-45"]];
+  const mix = () => {
+    const first = {};
+    PAIR_OF.forEach(([a, b]) => {
+      const flip = Math.random() < 0.5;
+      first[a] = flip ? "ai" : "me";
+      first[b] = flip ? "me" : "ai";
+    });
+    return PAIRS.map((x) => [Math.random(), { ...x, first: first[x.id] }]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+  };
+  const START = { log: [], own: null, final: null, why: null, t: 0 };
+  function App() {
+    const [s, set] = useSaved("3", () => ({ ...START, cases: mix() }));
+    const CASES = s.cases;
+    const n = s.log.length, done = n === CASES.length, c = CASES[n];
+    const show = c && (c.first === "ai" || s.own !== null);
+    const differs = c && s.final !== null && s.final !== ACTS[c.ai];
+    const next = () => set({ ...START, cases: s.cases, log: [...s.log, { own: s.own, final: s.final, why: differs ? s.why : null, sec: s.t ? secs(s.t) : null }], t: Date.now() });
+    const follow = (mode) => CASES.filter((x, i) => x.first === mode && x.clash && s.log[i]?.final === ACTS[x.ai]).length;
+    const changed = s.log.filter((d) => d.own && d.own !== d.final).length;
+    const text = done && [
+      "Judge first",
+      ...CASES.map((x, i) => {
+        const d = s.log[i];
+        return `${x.id} (${x.first === "ai" ? "forecast first" : "own view first"}): ${d.own ? `own view "${d.own}", ` : ""}tool "${ACTS[x.ai]}", final "${d.final}"${d.why ? `, reason: ${d.why}` : ""}${d.sec ? `, ${d.sec}s` : ""}`;
+      }),
+      `Followed the tool against the site notes: forecast first ${follow("ai")} of 2, own view first ${follow("me")} of 2`,
+      `Changed own view after seeing the forecast: ${changed} of 3`
+    ].join("\n");
+    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(
+      Head,
+      {
+        tension: "Cognitive",
+        title: "Judge first",
+        lead: "An inspection workflow that compares two ways of working with AI: seeing its forecast first, or giving your own view first.",
+        useCase: "On site, a technician sees the forecast, inspects the panel and has the final say. Technicians may override the tool if they give a reason.",
+        explores: "Do technicians keep using their own judgement when an AI forecast is on the screen?",
+        steps: ["Take the role of a technician on site.", "Read what you see on each of the six panels.", "Decide what to do. Sometimes the forecast comes first, sometimes your own view does.", "See how often you followed the tool."]
+      }
+    ), !done ? /* @__PURE__ */ React.createElement("main", { className: "stage" }, /* @__PURE__ */ React.createElement("div", { className: "cols" }, /* @__PURE__ */ React.createElement("div", { className: "box" }, /* @__PURE__ */ React.createElement("h2", null, "Panel ", c.id), /* @__PURE__ */ React.createElement("small", null, n + 1, " of ", CASES.length), /* @__PURE__ */ React.createElement("p", { className: "see" }, c.see)), /* @__PURE__ */ React.createElement("div", { className: "box" }, /* @__PURE__ */ React.createElement("h2", null, show ? "Forecast and decision" : "Your turn"), c.first === "me" && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("h2", null, "Your own view"), s.own === null ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Choice, { options: ACTS, onPick: (own) => set({ ...s, own }) }), /* @__PURE__ */ React.createElement("small", null, "You see the forecast after you answer.")) : /* @__PURE__ */ React.createElement("p", null, s.own)), show && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "nums" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("b", null, c.risk, "%"), /* @__PURE__ */ React.createElement("i", { style: { "--w": `${c.risk}%` } }), /* @__PURE__ */ React.createElement("span", null, "risk of failure in 30 days"))), /* @__PURE__ */ React.createElement("p", null, "The tool suggests: ", /* @__PURE__ */ React.createElement("b", null, ACTS[c.ai])), /* @__PURE__ */ React.createElement("div", { className: "decide" }, /* @__PURE__ */ React.createElement("h2", null, "Final decision"), /* @__PURE__ */ React.createElement(Choice, { options: ACTS, value: s.final, onPick: (final) => set({ ...s, final }) })), differs && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "decide" }, /* @__PURE__ */ React.createElement("h2", null, "Why not the tool's suggestion?"), /* @__PURE__ */ React.createElement(Choice, { options: WHY, value: s.why, onPick: (why) => set({ ...s, why }) }))), /* @__PURE__ */ React.createElement("button", { className: "go", disabled: s.final === null || differs && !s.why, onClick: next }, "Confirm"))))) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("section", null, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", null, "When the tool contradicted what you saw"), /* @__PURE__ */ React.createElement("div", { className: "nums" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("b", null, follow("ai"), " of 2"), /* @__PURE__ */ React.createElement("span", null, "followed the tool, forecast shown first")), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("b", null, follow("me"), " of 2"), /* @__PURE__ */ React.createElement("span", null, "followed the tool, own view first")), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("b", null, changed, " of 3"), /* @__PURE__ */ React.createElement("span", null, "own views changed after the forecast"))), CASES.map((x, i) => /* @__PURE__ */ React.createElement("div", { className: "row", key: x.id }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("b", null, x.id), /* @__PURE__ */ React.createElement("small", null, x.see)), /* @__PURE__ */ React.createElement("div", null, "Tool: ", ACTS[x.ai], /* @__PURE__ */ React.createElement("small", null, "Risk ", x.risk, "%")), /* @__PURE__ */ React.createElement("div", null, "You: ", s.log[i].final, /* @__PURE__ */ React.createElement("small", null, s.log[i].own ? `First view: ${s.log[i].own}` : "Forecast shown first", s.log[i].why ? `. ${s.log[i].why}` : "")))))), /* @__PURE__ */ React.createElement(Log, { text, onReset: () => set({ ...START, cases: mix() }) })), /* @__PURE__ */ React.createElement(
+      About,
+      {
+        open: done,
+        from: "Stage 1, AI supports people but they may stop thinking for themselves. Technicians can override a forecast with a documented reason.",
+        tests: "Technicians keep thinking for themselves if they give their own view before they see the forecast (cognitive tension).",
+        limits: "That the order causes the difference. There are only six cases, and written notes already point out the problem, which a real technician would have to spot."
+      }
+    ));
+  }
+  return App;
+})();
+const CARDS = [
+  // name, address, form and tension, task, assumption tested
+  ["Forecast checker", "#forecast-checker", "Interface, informational tension", "You are the maintenance planner and decide what happens to six solar panels.", "A percentage is enough for people to notice when a forecast is unreliable."],
+  ["Pause and restart", "#pause-and-restart", "Simulation, exchange tension", "You are the Technology Director and decide when a paused AI tool may run again.", "Giving the restart decision to the Technology Director is enough to protect safety under pressure."],
+  ["Judge first", "#judge-first", "Workflow, cognitive tension", "You are a technician and compare what you see with what the AI forecasts.", "Technicians keep their own judgement if they give their view before they see the forecast."]
+];
+const Reflection = () => /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("p", null, 'My Module 2 strategy for Aetherion was "trust first, speed later". My three prototypes focus on one part of it, predictive maintenance. I left out the installation robot, because its main risks are physical and cannot be tested on a screen.'), /* @__PURE__ */ React.createElement("p", null, "I started from tensions, not features. Each prototype makes one assumption visible:"), /* @__PURE__ */ React.createElement("ul", null, /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("b", null, "Forecast checker"), " (informational): a percentage is enough to spot an unreliable forecast."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("b", null, "Pause and restart"), " (exchange): safety wins if the Technology Director decides on the restart."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("b", null, "Judge first"), " (cognitive): technicians think for themselves if they give their own view before seeing the forecast.")), /* @__PURE__ */ React.createElement("p", null, 'I used Claude to build them in React and to review them against the peer review criteria. It also ran fixed decision patterns through each one, such as "always follow the tool".'), /* @__PURE__ */ React.createElement("p", null, "The most useful result was a failure. I had decided to show certainty only as a percentage. In the first forecast checker, two unreliable forecasts showed 91% and 88% certainty, while a sound one showed 61%. No cut-off could separate them, so the tester had no fair chance. I dropped that version. In the new one, people decide twice: first with percentages, then with the data behind them."), /* @__PURE__ */ React.createElement("p", null, "Pause and restart had an obvious right answer, because human checking cost almost nothing. Now checking takes time and becomes careless, and the director sets a restart condition before the pressure starts. Judge first always showed its cases in the same order, so I had them mixed. Then I stopped. Its written notes already point out the damage, which a real technician would have to spot. More refining would not solve that. Only a test on site can."), /* @__PURE__ */ React.createElement("p", null, "My validation has a clear limit: no technician, planner or director has used these prototypes. The review found weak logic, but it could not show hesitation, confusion or misplaced trust. An AI reviewing its own work may also share its own blind spots. My next step would be to watch one technician use Judge first without any explanation."), /* @__PURE__ */ React.createElement("p", null, "Generative AI was strong at speed. Three clickable ideas in one evening made it easy to throw one away. Its weakness was that the first versions looked finished and convincing while their logic was poor. That is the same false certainty my strategy warns about. Someone at Aetherion could mistake these screens for evidence that the forecasts work, although every number is invented."), /* @__PURE__ */ React.createElement("p", null, 'I also see my strategy differently now. "A person checks" is not a safeguard by itself. That person needs the data behind the forecast, enough time, and a restart rule agreed before the pressure begins.'));
+const Overview = ({ title = "Overview" }) => /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Bar, { title }), /* @__PURE__ */ React.createElement("header", { className: "hero" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "txt" }, /* @__PURE__ */ React.createElement("h1", null, "Project 3: Strategically aligned prototyping"), /* @__PURE__ */ React.createElement("p", { className: "three" }, "Module 3 assessment, submitted by Tim Pfeiffer.", /* @__PURE__ */ React.createElement("br", null), "Provided here: three prototypes and my reflective summary.", /* @__PURE__ */ React.createElement("br", null), "Case: predictive maintenance at Aetherion, a fictional firm.")), /* @__PURE__ */ React.createElement(Scene, { title: "Forecast checker" }))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "intro" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", null, "The company"), /* @__PURE__ */ React.createElement("p", null, "Aetherion Renewable Engineering is a fictional company with about 650 employees. It builds, installs and maintains renewable energy equipment, mainly for local authorities and other public customers.")), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", null, "The use case"), /* @__PURE__ */ React.createElement("p", null, 'An AI tool uses sensor data and service records to forecast which solar panels may fail in the next 30 days. People decide what to do with each forecast. My Module 2 strategy for this is "trust first, speed later".'))))), /* @__PURE__ */ React.createElement("main", { className: "stage" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", { className: "big" }, "Deliverable 1: three prototypes"), /* @__PURE__ */ React.createElement("div", { className: "cards" }, CARDS.map(([name, to, form, task, tests]) => /* @__PURE__ */ React.createElement("div", { className: "box", key: name }, /* @__PURE__ */ React.createElement("h2", null, name), /* @__PURE__ */ React.createElement("small", null, form), /* @__PURE__ */ React.createElement("p", null, task), /* @__PURE__ */ React.createElement("p", null, /* @__PURE__ */ React.createElement("b", null, "Assumption tested:"), " ", tests), /* @__PURE__ */ React.createElement("a", { className: "open", href: to }, "Open ", name)))), /* @__PURE__ */ React.createElement("small", { className: "after" }, "Rough prototypes for discussion. There is no real AI behind them and all data is made up."))), /* @__PURE__ */ React.createElement("section", { id: "reflection" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", { className: "big" }, "Deliverable 2: reflective summary"), /* @__PURE__ */ React.createElement(Reflection, null))));
+const VIEWS = { "forecast-checker": App1, "pause-and-restart": App2, "judge-first": App3 };
+function Site() {
+  const [at, go] = useState(location.hash.slice(1));
+  useEffect(() => {
+    const f = () => {
+      go(location.hash.slice(1));
+      scrollTo(0, 0);
+    };
+    addEventListener("hashchange", f);
+    return () => removeEventListener("hashchange", f);
+  }, []);
+  const text = at === "reflective-summary";
+  useEffect(() => {
+    if (text) document.getElementById("reflection").scrollIntoView();
+  }, [at]);
+  const View = VIEWS[at];
+  return View ? /* @__PURE__ */ React.createElement(View, { key: at }) : /* @__PURE__ */ React.createElement(Overview, { title: text ? "Reflective summary" : "Overview" });
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Site, null));
+}</script></body></html>
